@@ -1,6 +1,6 @@
 # Track Cleaner UI
 
-Clone of Track Cleaner 1.0.5 with one addition: a **delete icon in the Volumio interface**, to the right of the search field, on every screen (home, browse, playback, plugins...).
+Clone of Track Cleaner 1.0.6 with one addition: a **delete icon in the Volumio interface**, to the right of the search field, on every screen (home, browse, playback, plugins...).
 
 - On a **web radio** the icon blocks the playing station.
 - On a **music file** it asks for confirmation and deletes the file from disk (only inside the folders listed in the plugin settings).

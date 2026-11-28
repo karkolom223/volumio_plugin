@@ -13,7 +13,7 @@ const PKG_VERSION = require('./package.json').version;
 
 module.exports = TrackCleaner;
 
-const ENDPOINT = 'miscellanea/track_cleaner_ui';
+const ENDPOINT = 'user_interface/track_cleaner_ui';
 const LEGACY_FILTER = '/data/favourites/webradio-filter.json'; // written by Remove Track 1.1.0
 const MAX_CHECK_PER_RUN = 1500;
 const WRAP_TRIES = 8;

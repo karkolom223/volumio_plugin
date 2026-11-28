@@ -552,10 +552,8 @@ ControllerTrackPreparer.prototype.handleHttp = function (req, res) {
 // restartMpd(), so no root rights and no template edits are involved.
 
 var MPD_CONF = process.env.TP_MPD_CONF || '/etc/mpd.conf';
-var MPD_HOOK = { type: 'miscellanea', plugin: 'track_preparer', data: 'getMpdConfig' };
+var MPD_HOOK = { type: 'music_service', plugin: 'track_preparer', data: 'getMpdConfig' };
 var RG_MARKER = '# track_preparer plugin: ReplayGain (managed by the plugin, do not edit)';
-var VOLNORM_RE = /^([ \t]*)(volume_normalization\b.*)$/gm;
-var VOLNORM_TAG = '#TP_RG# ';
 
 ControllerTrackPreparer.prototype.rgEnabled = function () {
     try { var c = this.ensureConfig(); return !!(c && c.get('rg_enabled', false)); } catch (e) { return false; }
@@ -596,7 +594,6 @@ ControllerTrackPreparer.prototype.unregisterMpdHook = function () {
 ControllerTrackPreparer.prototype.getMpdConfig = function () {
     try {
         if (!this.active || !this.rgEnabled()) { return ''; }
-        this.scheduleVolNormFix();
         return '\n' + RG_MARKER + '\n'
             + 'replaygain "track"\n'
             + 'replaygain_preamp "0"\n'
@@ -607,53 +604,17 @@ ControllerTrackPreparer.prototype.getMpdConfig = function () {
     }
 };
 
-// MPD's own volume_normalization works on top of ReplayGain and spoils the sound, so while
-// the switch is on the line is commented out in the file on disk. Volumio writes it from its
-// template and an append-only config callback cannot change it, hence the in-place edit.
-// Switching off needs no restore: the rebuild from the template brings the line back.
-ControllerTrackPreparer.prototype.mpdConfHasActiveVolNorm = function () {
-    try { return /^[ \t]*volume_normalization\b/m.test(fs.readFileSync(MPD_CONF, 'utf8')); }
-    catch (e) { return false; }
-};
-
-ControllerTrackPreparer.prototype.disableVolumeNormalization = function () {
-    var txt, n = 0;
-    try { txt = fs.readFileSync(MPD_CONF, 'utf8'); } catch (e) { return 0; }
-    var out = txt.replace(VOLNORM_RE, function (m, indent, rest) { n++; return VOLNORM_TAG + indent + rest; });
-    if (!n) { return 0; }
-    try { fs.writeFileSync(MPD_CONF, out, 'utf8'); }   // in place: keeps the permissions Volumio set
-    catch (e) {
-        this.logger.error('track_preparer: cannot comment out volume_normalization: ' + e);
-        return 0;
-    }
-    this.logger.info('track_preparer: volume_normalization commented out in ' + MPD_CONF);
-    return n;
-};
-
-// The hook runs on every rebuild of mpd.conf, including those Volumio starts itself (Playback
-// Options, boot). The file is written a moment after the hook returns, so the fix is deferred;
-// MPD is restarted only if a line was actually changed.
-ControllerTrackPreparer.prototype.scheduleVolNormFix = function () {
-    var self = this;
-    if (self.volNormTimer) { return; }
-    self.volNormTimer = setTimeout(function () {
-        self.volNormTimer = null;
-        if (!self.active || !self.rgEnabled()) { return; }
-        if (self.disableVolumeNormalization()) {
-            try { var mpd = self.mpdPlugin(); if (mpd) { mpd.restartMpd(); } }
-            catch (e) { self.logger.error('track_preparer: restartMpd failed: ' + e); }
-        }
-    }, 2000);
-    if (self.volNormTimer.unref) { self.volNormTimer.unref(); }
-};
-
+// MPD's own volume_normalization would correct the volume a second time on top of
+// ReplayGain. It is written by Volumio's template, and a config callback can only
+// append, so it is not touched from here: the plugin only warns the user to switch
+// it off in Playback Options (see REPLAYGAIN_DESC and the README).
 ControllerTrackPreparer.prototype.mpdConfHasMarker = function () {
     try { return fs.readFileSync(MPD_CONF, 'utf8').indexOf(RG_MARKER) !== -1; }
     catch (e) { return false; }
 };
 
 ControllerTrackPreparer.prototype.mpdConfIsCurrent = function () {
-    return this.rgEnabled() ? (this.mpdConfHasMarker() && !this.mpdConfHasActiveVolNorm()) : !this.mpdConfHasMarker();
+    return this.rgEnabled() ? this.mpdConfHasMarker() : !this.mpdConfHasMarker();
 };
 
 // Volumio's own writer and its own restart (which also reconnects its MPD client).
@@ -672,7 +633,6 @@ ControllerTrackPreparer.prototype.applyMpdConf = function () {
             }
             // createMPDFile calls back before its asynchronous write lands
             setTimeout(function () {
-                if (self.active && self.rgEnabled()) { self.disableVolumeNormalization(); }
                 try { mpd.restartMpd(); } catch (e) {
                     self.logger.error('track_preparer: restartMpd failed: ' + e);
                 }
@@ -708,7 +668,7 @@ ControllerTrackPreparer.prototype.ensureMpdConf = function () {
     tick();
 };
 
-// Called from UIConfig (onSave -> controller/miscellanea/track_preparer/updateReplayGain)
+// Called from UIConfig (onSave -> controller/music_service/track_preparer/updateReplayGain)
 ControllerTrackPreparer.prototype.updateReplayGain = function (data) {
     var self = this;
     var enable = !!(data && (data.rg_enabled === true || data.rg_enabled === 'true' || data.rg_enabled === 1));

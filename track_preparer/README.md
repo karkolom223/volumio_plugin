@@ -92,7 +92,7 @@ So:
 
 `replaygain_preamp "0"` applies the measured gain to tagged tracks (they are measured at −18 LUFS, so no extra offset is needed). `replaygain_missing_preamp "-8"` attenuates streams and files without tags (web radio) by 8 dB. `replaygain_limit "yes"` prevents clipping.
 
-While the switch is on, the plugin **comments out the `volume_normalization` line** in `/etc/mpd.conf` (prefix `#TP_RG# `), because MPD's own normalization is a second, cruder correction on top of ReplayGain and spoils the sound. The edit is repeated after every rebuild of the file, and MPD is restarted only when a line was actually changed. Turning the switch off or stopping the plugin rebuilds the file from Volumio's template, which brings the line back as set in Playback Options.
+If Volumio's own **volume normalization** is enabled in Playback Options, switch it off: it would correct the volume a second time on top of ReplayGain, and the result is worse than either correction alone. The plugin cannot do this for you — the line is written by Volumio's MPD template, and a configuration callback can only append to it.
 
 The standalone `tools/enable-replaygain.sh` script in the repository root is only for machines where the plugin is not installed. **Do not run it while the switch is on:** it edits the template, and together with the plugin's own lines MPD would get a duplicate directive and refuse to start. The script checks for this and stops.
 
@@ -134,13 +134,13 @@ The plugin serves its own page at **`http://<volumio-address>:8765/`** (the next
 - `log/errors.log` — cumulative log; `[PROBLEM]` lines are counted in the final notification, `[ADVICE]` lines are recommendations.
 
 ```bash
-tail -f /data/plugins/miscellanea/track_preparer/log/errors.log
+tail -f /data/plugins/music_service/track_preparer/log/errors.log
 ```
 
 Manual run for debugging:
 
 ```bash
-cd /data/plugins/miscellanea/track_preparer/bin
+cd /data/plugins/music_service/track_preparer/bin
 export TP_IN_MUSIC=/mnt/HDD/in/music TP_OUT_MUSIC=/mnt/HDD/out/music   # optional
 python3 run_pipeline.py
 ```
@@ -148,7 +148,7 @@ python3 run_pipeline.py
 Self-check (send the output when reporting a problem):
 
 ```bash
-cd /data/plugins/miscellanea/track_preparer/bin
+cd /data/plugins/music_service/track_preparer/bin
 python3 diagnose.py /mnt/HDD/in/music /mnt/HDD/out/music
 ```
 
@@ -319,13 +319,13 @@ volumio plugin install
 - `log/errors.log` — накопительный журнал; строки `[PROBLEM]` учитываются в итоговом уведомлении, строки `[ADVICE]` — рекомендации.
 
 ```bash
-tail -f /data/plugins/miscellanea/track_preparer/log/errors.log
+tail -f /data/plugins/music_service/track_preparer/log/errors.log
 ```
 
 Ручной запуск (отладка):
 
 ```bash
-cd /data/plugins/miscellanea/track_preparer/bin
+cd /data/plugins/music_service/track_preparer/bin
 export TP_IN_MUSIC=/mnt/HDD/in/music TP_OUT_MUSIC=/mnt/HDD/out/music   # при необходимости
 python3 run_pipeline.py
 ```
@@ -333,7 +333,7 @@ python3 run_pipeline.py
 Самопроверка (присылайте её вывод, если что-то не работает):
 
 ```bash
-cd /data/plugins/miscellanea/track_preparer/bin
+cd /data/plugins/music_service/track_preparer/bin
 python3 diagnose.py /mnt/HDD/in/music /mnt/HDD/out/music
 ```
 
