@@ -68,7 +68,7 @@ The suffix added to the copy's name is stored in `config.json` (`suffix`, defaul
 
 ## Screenshot
 
-![Settings page](images/screenshot-1.jpg)
+![Settings page](images/screenshot-1.png)
 
 ## License
 

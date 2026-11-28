@@ -68,7 +68,7 @@ volumio plugin install
 
 ## Скриншот
 
-![Настройки Disk Automount](images/screenshot-1.jpg)
+![Настройки Disk Automount](images/screenshot-1.png)
 
 ## Сдача в volumio-plugins-sources
 

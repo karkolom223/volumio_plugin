@@ -19,7 +19,7 @@ Do not run it together with the original Track Cleaner: disable the old one firs
 
 ## Screenshots
 
-![Settings page](images/screenshot-1.jpg)
+![Settings page](images/screenshot-1.png)
 
 ## Install
 
