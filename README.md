@@ -18,7 +18,7 @@ and linked into the MPD library. Reinstalling Volumio never touches the music di
 
 ![Disk Automount settings](disk_automount/images/screenshot-1.png)
 
-## Shuffle Playlist — 1.0.5
+## Shuffle Playlist — 1.0.6
 
 Creates a shuffled copy of any saved playlist and adds ` shuffle` to its name. Every
 track plays once per pass, so nothing repeats and the **Previous** button works
@@ -26,7 +26,7 @@ normally. The original playlist is not changed.
 
 ![Shuffle Playlist settings](shuffle_playlist/images/screenshot-1.png)
 
-## Track Cleaner — 1.0.7
+## Track Cleaner — 1.0.8
 
 Keeps web radio lists tidy. One button blocks the playing station, a daily check reads
 the radio screen by itself, finds stations that no longer deliver a stream and hides
@@ -35,7 +35,7 @@ music file from disk, only inside the folders you allow.
 
 ![Track Cleaner settings](track_cleaner/images/screenshot-1.png)
 
-## Track Preparer — 1.12.3
+## Track Preparer — 1.12.4
 
 Takes a folder of unsorted music and returns clean, tagged files in a second folder:
 unpacks archives, splits CUE + image albums, converts formats to FLAC or MP3, trims
