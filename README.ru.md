@@ -53,7 +53,7 @@ ReplayGain нужно включить в MPD, иначе теги игнори�
 
 ![Окно выполнения Track Preparer](track_preparer/images/screenshot-2.png)
 
-## Track Cleaner UI — 1.0.9 (экспериментальный, не для магазина)
+## Track Cleaner UI — 1.0.10 (экспериментальный, не для магазина)
 
 То же, что Track Cleaner, плюс иконка удаления в веб-интерфейсе Volumio справа от поля
 поиска, на всех экранах.

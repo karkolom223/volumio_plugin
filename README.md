@@ -53,7 +53,7 @@ lines, so no configuration file is edited and no root access is needed. Details 
 
 ![Track Preparer progress window](track_preparer/images/screenshot-2.png)
 
-## Track Cleaner UI — 1.0.9 (experimental, not for the store)
+## Track Cleaner UI — 1.0.10 (experimental, not for the store)
 
 The same as Track Cleaner plus a delete icon in the Volumio web interface, to the
 right of the search field, on every screen.

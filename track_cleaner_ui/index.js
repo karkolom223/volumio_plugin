@@ -8,6 +8,7 @@ const execFileSync = require('child_process').execFileSync;
 const { Store } = require('./lib/store');
 const checker = require('./lib/checker');
 const track = require('./lib/track');
+const last100 = require('./lib/last100');
 const ui = require('./ui_patch');
 const PKG_VERSION = require('./package.json').version;
 
@@ -23,6 +24,7 @@ const SETTLE_MS = 300;          // pause before the queue is cleaned after the p
 const DB_UPDATE_DELAY_MS = 4000; // one library update for a series of deletions
 const RECHECK_DELAY_MS = 4000;   // pause before a failed station is asked once more
 const PLAYLIST_DIR = '/data/playlist';
+const LAST100_FILE = '/data/laststates.json'; // the core music_service/last_100 plugin writes it
 const QUIET_TAIL_MS = 800;      // Volumio's own queue messages may arrive a moment after the call returns
 
 // station scan: the radio root and one level below it, nothing deeper
@@ -689,6 +691,14 @@ TrackCleaner.prototype.cleanupAfterRemove = function (target, uris) {
         chain = chain.then(() => libQ.resolve(cr.playListManager.removeFromFavourites('', 'mpd', u)).fail(() => null));
       });
       return chain.fail(() => null);
+    })
+    .then(() => {
+      // Volumio's Last 100 has no public removal method: filter its file directly.
+      // Best effort, so a read-only or missing file never affects the deletion.
+      const n = last100.clean(LAST100_FILE, u => track.matches(u, target));
+      if (n > 0) self.logger.info('[track_cleaner] removed ' + n + ' entr' + (n === 1 ? 'y' : 'ies') + ' from Last 100');
+      else if (n < 0) self.logger.warn('[track_cleaner] Last 100 was not cleaned: ' + LAST100_FILE);
+      return n;
     })
     .then(() => self.scheduleDbUpdate())
     .fail(e => self.logger.error('[track_cleaner] cleanup after delete failed: ' + (e && e.message ? e.message : e)));
