@@ -4,9 +4,10 @@
 
 Plugins for **Volumio 4 (Bookworm)**, `amd64` and `armhf`, Node 20.
 
-Disk Automount, Shuffle Playlist, Track Cleaner and Track Preparer are also submitted
-to the official [volumio-plugins-sources-bookworm](https://github.com/volumio/volumio-plugins-sources-bookworm)
-repository and will appear in the plugin store after review.
+Disk Automount, Shuffle Playlist and Track Preparer are also submitted to the official
+[volumio-plugins-sources-bookworm](https://github.com/volumio/volumio-plugins-sources-bookworm)
+repository and will appear in the plugin store after review. Track Cleaner itself is
+part of the same submission; this page keeps its experimental UI variant.
 
 ---
 
@@ -25,15 +26,6 @@ track plays once per pass, so nothing repeats and the **Previous** button works
 normally. The original playlist is not changed.
 
 ![Shuffle Playlist settings](shuffle_playlist/images/screenshot-1.png)
-
-## Track Cleaner — 1.0.8
-
-Keeps web radio lists tidy. One button blocks the playing station, a daily check reads
-the radio screen by itself, finds stations that no longer deliver a stream and hides
-them, and brings them back when they come alive. A second button deletes the playing
-music file from disk, only inside the folders you allow.
-
-![Track Cleaner settings](track_cleaner/images/screenshot-1.png)
 
 ## Track Preparer — 1.12.4
 
@@ -74,12 +66,15 @@ cd volumio_plugin
 
 cd disk_automount     && volumio plugin install && cd ..
 cd shuffle_playlist   && volumio plugin install && cd ..
-cd track_cleaner      && volumio plugin install && cd ..
 cd track_preparer     && volumio plugin install && cd ..
+cd track_cleaner_ui   && volumio plugin install && cd ..
 ```
 
 After installation open **Settings → Plugins → Installed plugins**, enable the plugin
 and open its settings.
+
+Track Cleaner UI is the experimental variant with the delete icon. It is not submitted
+to the store: disable it before a Volumio update.
 
 From an archive: unzip it, `cd` into the folder and run `volumio plugin install`.
 
@@ -87,8 +82,10 @@ From an archive: unzip it, `cd` into the folder and run `volumio plugin install`
 
 - Volumio 4.x (Debian 12 "Bookworm"). These packages are not for Volumio 3.
 - `amd64` (x86) or `armhf` (Raspberry Pi and similar).
-- Track Preparer installs `ffmpeg`, `flac`, `python3-pil` and `python3-mutagen` through
-  `apt` if they are missing; everything else has no system dependencies.
+- Track Preparer installs `python3`, `ffmpeg`, `flac`, `python3-pil` and
+  `python3-mutagen` through `apt` if they are missing, and uses `shntool` and
+  `p7zip-full` as optional helpers for CUE and ISO handling. The other plugins have no
+  system dependencies.
 
 ## License
 

@@ -4,9 +4,10 @@
 
 Плагины для **Volumio 4 (Bookworm)**, `amd64` и `armhf`, Node 20.
 
-Disk Automount, Shuffle Playlist, Track Cleaner и Track Preparer также отправлены в
-официальный репозиторий [volumio-plugins-sources-bookworm](https://github.com/volumio/volumio-plugins-sources-bookworm)
-и появятся в магазине после проверки.
+Disk Automount, Shuffle Playlist и Track Preparer также отправлены в официальный
+репозиторий [volumio-plugins-sources-bookworm](https://github.com/volumio/volumio-plugins-sources-bookworm)
+и появятся в магазине после проверки. Сам Track Cleaner входит в ту же отправку; на этой
+странице остаётся его экспериментальный UI-вариант.
 
 ---
 
@@ -25,15 +26,6 @@ Volumio на флешке или SD-карте, музыка — на отдел
 работает как обычно. Исходный плейлист не изменяется.
 
 ![Настройки Shuffle Playlist](shuffle_playlist/images/screenshot-1.png)
-
-## Track Cleaner — 1.0.8
-
-Поддерживает порядок в веб-радио. Одна кнопка блокирует играющую станцию, ежедневная
-проверка сама читает экран радио, находит станции, которые больше не отдают поток, и
-прячет их, а вернувшиеся показывает снова. Вторая кнопка удаляет играющий музыкальный
-файл с диска — только внутри разрешённых папок.
-
-![Настройки Track Cleaner](track_cleaner/images/screenshot-1.png)
 
 ## Track Preparer — 1.12.4
 
@@ -74,12 +66,15 @@ cd volumio_plugin
 
 cd disk_automount     && volumio plugin install && cd ..
 cd shuffle_playlist   && volumio plugin install && cd ..
-cd track_cleaner      && volumio plugin install && cd ..
 cd track_preparer     && volumio plugin install && cd ..
+cd track_cleaner_ui   && volumio plugin install && cd ..
 ```
 
 После установки: **Настройки → Плагины → Установленные плагины**, включить плагин и
 открыть его настройки.
+
+Track Cleaner UI — экспериментальный вариант с иконкой удаления. В магазин он не
+отправляется: отключайте его перед обновлением Volumio.
 
 Из архива: распаковать, зайти в папку и выполнить `volumio plugin install`.
 
@@ -87,8 +82,10 @@ cd track_preparer     && volumio plugin install && cd ..
 
 - Volumio 4.x (Debian 12 «Bookworm»). Эти пакеты не для Volumio 3.
 - `amd64` (x86) или `armhf` (Raspberry Pi и подобные).
-- Track Preparer при необходимости ставит через `apt` пакеты `ffmpeg`, `flac`,
-  `python3-pil`, `python3-mutagen`; у остальных плагинов системных зависимостей нет.
+- Track Preparer при необходимости ставит через `apt` пакеты `python3`, `ffmpeg`,
+  `flac`, `python3-pil`, `python3-mutagen`, а также использует `shntool` и
+  `p7zip-full` как дополнительные помощники для CUE и ISO. У остальных плагинов
+  системных зависимостей нет.
 
 ## Лицензия
 
